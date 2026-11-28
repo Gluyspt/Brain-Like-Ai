@@ -1,0 +1,13 @@
+# R4-12b: M6 check (LBL5) for the round-4 package vs defaults, test, laptop
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 0 --data fashion --tag r4_12_lbl_defaults > logs/r4_12_lbl_defaults_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 0 --data fashion --tag r4_12_lbl_pkg --set ie_sleep=down merge_protect=used ie_recall=False > logs/r4_12_lbl_pkg_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 0 --data mnist --tag r4_12_lbl_defaults > logs/r4_12_lbl_defaults_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 0 --data mnist --tag r4_12_lbl_pkg --set ie_sleep=down merge_protect=used ie_recall=False > logs/r4_12_lbl_pkg_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 1 --data fashion --tag r4_12_lbl_defaults > logs/r4_12_lbl_defaults_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 1 --data fashion --tag r4_12_lbl_pkg --set ie_sleep=down merge_protect=used ie_recall=False > logs/r4_12_lbl_pkg_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 1 --data mnist --tag r4_12_lbl_defaults > logs/r4_12_lbl_defaults_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 1 --data mnist --tag r4_12_lbl_pkg --set ie_sleep=down merge_protect=used ie_recall=False > logs/r4_12_lbl_pkg_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 2 --data fashion --tag r4_12_lbl_defaults > logs/r4_12_lbl_defaults_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 2 --data fashion --tag r4_12_lbl_pkg --set ie_sleep=down merge_protect=used ie_recall=False > logs/r4_12_lbl_pkg_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 2 --data mnist --tag r4_12_lbl_defaults > logs/r4_12_lbl_defaults_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --split test --only lbl --seed 2 --data mnist --tag r4_12_lbl_pkg --set ie_sleep=down merge_protect=used ie_recall=False > logs/r4_12_lbl_pkg_mnist2.log 2>&1
