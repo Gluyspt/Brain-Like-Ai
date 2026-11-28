@@ -1,0 +1,7 @@
+# R5-diag3b: same as R5-diag3 + --dump (model probs, V1 codes) for offline two-route readout what-ifs, val
+OMP_NUM_THREADS=1 python tools/fewrep.py --data mnist --seed 0 --tag r5d3 --dump > logs/fewrep_r5d3_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data mnist --seed 1 --tag r5d3 --dump > logs/fewrep_r5d3_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data mnist --seed 2 --tag r5d3 --dump > logs/fewrep_r5d3_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data fashion --seed 0 --tag r5d3 --dump > logs/fewrep_r5d3_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data fashion --seed 1 --tag r5d3 --dump > logs/fewrep_r5d3_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data fashion --seed 2 --tag r5d3 --dump > logs/fewrep_r5d3_fashion2.log 2>&1

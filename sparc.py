@@ -48,7 +48,7 @@ class SPARC:
                  mix='conf', beta=20.0, n_cls=10, match_track=True,
                  correct=True, err_theta=0.5, reopen=0.2, ltd=1.0, sleep_clean=True, clean_theta=0.9,
                  lab_tau=50.0, arbitrate=True, unc_tau=200.0,
-                 ie_gamma=0.05, ie_tau=2000.0, cls_gate=50.0, ie_sleep='down', ie_rec=1.0, ie_recall=False, mt_reset=False, hip_err=False, rep_recent=None, merge_protect='used', integrate=None, int_n=10, int_cls=None, early_ltp=False, e_tau=1000.0, tag_z=None,
+                 ie_gamma=0.05, ie_tau=2000.0, cls_gate=50.0, ie_sleep='down', ie_rec=1.0, ie_recall=False, mt_reset=False, hip_err=False, rep_recent=None, merge_protect='used', integrate=None, int_n=10, int_cls=None, v1p=0.0, v1p_beta=50.0, v1p_n=None, early_ltp=False, e_tau=1000.0, tag_z=None,
                  kc_n=0, kc_fan=10, kc_k=200, kc_beta=20.0):
         self.rng = np.random.RandomState(seed)
         self.N, self.k, self.rho, self.C = n_it, k_it, rho, n_cls
@@ -148,11 +148,20 @@ class SPARC:
         # labelled experience that partly matches a recent memory of the same object class is folded into it
         # (the young unit is refined toward it) instead of being stored as a separate copy; integrate = match
         # threshold (None = off), int_n = a unit counts as recent memory while it has fewer than int_n updates.
-        # olab = class of the object a unit was recruited on (any glimpse)
+        # olab = class of the object a unit was recruited on (any glimpse). Dormant (R5-1): few-shot not improved
         # int_cls: integrate only while the class is still new (< int_cls labelled examples; concept forming)
         self.integrate, self.int_n, self.int_cls = integrate, int_n, int_cls
         self.olab = np.full(self.N, -1)
         self.n_integrate = 0
+        # visual-cortex prototype route (Knowlton & Squire 1993; Reber, Stark & Squire 1998 [known]; research/24):
+        # prototype category learning is supported by posterior visual cortex, separately from exemplar memory.
+        # Each labelled view updates its class's running mean of the V1 code (the input to IT); at recall that
+        # prototype vote (softmax, v1p_beta) joins with weight v1p x its confidence, only as far as its top guess
+        # is a class not yet consolidated (CLS gate, hippocampal count / cls_gate). R5-diag3: 5-shot V1 class
+        # means generalise better than the sparse IT code (MNIST 59 vs 47.5 FEW5). v1p=0: off
+        # v1p_n: gate by experience instead (the vote fades as the class's labelled views reach v1p_n)
+        self.v1p, self.v1p_beta, self.v1p_n = v1p, v1p_beta, v1p_n
+        self.P, self.pn = None, np.zeros(self.C)
         self.fresh = np.zeros(self.N, bool)
         self.h_n = 0
         # slow cortical readout, trained only in sleep
@@ -401,6 +410,11 @@ class SPARC:
         if self.ie_gamma > 0 and self.used:
             win = self._code(a[None])[0][:self.used] > 0
             self.r[:self.used] += (win - self.r[:self.used]) / self.ie_tau
+        if c is not None and self.v1p > 0:
+            if self.P is None:
+                self.P = np.zeros((self.C, len(x)), np.float32)
+            self.pn[c] += 1
+            self.P[c] += (x - self.P[c]) / self.pn[c]
         if c is not None and self.kc_n:
             kc = self._kc(X)[0]
             self.B[c] += (kc - self.B[c]) / (self.nc[c] + 1)   # nc[c] incremented just below
@@ -689,6 +703,17 @@ class SPARC:
 
     def _probs(self, H, X, allowed):
         p = self._probs_base(H, X, allowed)
+        if self.v1p > 0 and self.P is not None:
+            S = self._pre(X) @ _unit(self.P[allowed]).T
+            S[:, self.pn[allowed] == 0] = -1.0
+            pv = _softmax(self.v1p_beta * S)
+            if self.v1p_n:
+                g = 1.0 - np.minimum(1.0, self.pn[allowed] / self.v1p_n)
+            else:
+                cnt = np.bincount(self.h_lab[:self.h_n], minlength=self.C)[allowed]
+                g = 1.0 - np.minimum(1.0, cnt / self.cls_gate) if self.cls_gate > 0 else np.ones(len(allowed))
+            w = (self.v1p * pv.max(1) * g[pv.argmax(1)])[:, None]
+            p = (p + w * pv) / (1.0 + w)
         if self.epi > 0 and self.h_n > 0:
             pe, g = self._episodic(H, allowed)
             we = self.epi * pe.max(1, keepdims=True) * g[:, None]

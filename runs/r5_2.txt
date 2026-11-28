@@ -1,0 +1,37 @@
+# R5-2: visual-cortex prototype route (v1p vote weight, v1p_beta, gate: hippocampal count (CLS) or labelled views v1p_n), val, --only main,few,lbl
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_2_off > logs/r5_2_off_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_2_w1_b50 --set v1p=1.0 v1p_beta=50 > logs/r5_2_w1_b50_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_2_w2_b50 --set v1p=2.0 v1p_beta=50 > logs/r5_2_w2_b50_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_2_w1_b100 --set v1p=1.0 v1p_beta=100 > logs/r5_2_w1_b100_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_2_w1_b50_n20 --set v1p=1.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w1_b50_n20_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_2_w2_b50_n20 --set v1p=2.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w2_b50_n20_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_2_off > logs/r5_2_off_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_2_w1_b50 --set v1p=1.0 v1p_beta=50 > logs/r5_2_w1_b50_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_2_w2_b50 --set v1p=2.0 v1p_beta=50 > logs/r5_2_w2_b50_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_2_w1_b100 --set v1p=1.0 v1p_beta=100 > logs/r5_2_w1_b100_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_2_w1_b50_n20 --set v1p=1.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w1_b50_n20_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_2_w2_b50_n20 --set v1p=2.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w2_b50_n20_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_2_off > logs/r5_2_off_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_2_w1_b50 --set v1p=1.0 v1p_beta=50 > logs/r5_2_w1_b50_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_2_w2_b50 --set v1p=2.0 v1p_beta=50 > logs/r5_2_w2_b50_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_2_w1_b100 --set v1p=1.0 v1p_beta=100 > logs/r5_2_w1_b100_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_2_w1_b50_n20 --set v1p=1.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w1_b50_n20_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_2_w2_b50_n20 --set v1p=2.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w2_b50_n20_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_2_off > logs/r5_2_off_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_2_w1_b50 --set v1p=1.0 v1p_beta=50 > logs/r5_2_w1_b50_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_2_w2_b50 --set v1p=2.0 v1p_beta=50 > logs/r5_2_w2_b50_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_2_w1_b100 --set v1p=1.0 v1p_beta=100 > logs/r5_2_w1_b100_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_2_w1_b50_n20 --set v1p=1.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w1_b50_n20_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_2_w2_b50_n20 --set v1p=2.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w2_b50_n20_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_2_off > logs/r5_2_off_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_2_w1_b50 --set v1p=1.0 v1p_beta=50 > logs/r5_2_w1_b50_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_2_w2_b50 --set v1p=2.0 v1p_beta=50 > logs/r5_2_w2_b50_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_2_w1_b100 --set v1p=1.0 v1p_beta=100 > logs/r5_2_w1_b100_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_2_w1_b50_n20 --set v1p=1.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w1_b50_n20_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_2_w2_b50_n20 --set v1p=2.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w2_b50_n20_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_2_off > logs/r5_2_off_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_2_w1_b50 --set v1p=1.0 v1p_beta=50 > logs/r5_2_w1_b50_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_2_w2_b50 --set v1p=2.0 v1p_beta=50 > logs/r5_2_w2_b50_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_2_w1_b100 --set v1p=1.0 v1p_beta=100 > logs/r5_2_w1_b100_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_2_w1_b50_n20 --set v1p=1.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w1_b50_n20_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_2_w2_b50_n20 --set v1p=2.0 v1p_beta=50 v1p_n=20 > logs/r5_2_w2_b50_n20_fashion2.log 2>&1

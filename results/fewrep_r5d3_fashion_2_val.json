@@ -1,0 +1,97 @@
+{
+ "data": "fashion",
+ "seed": 2,
+ "split": "val",
+ "tag": "r5d3",
+ "overrides": {},
+ "base_old_acc": 0.8260320134793597,
+ "used_before": 2980,
+ "used_after_shots": 2984,
+ "used_after_sleep": 2271,
+ "shot_units_not_found_after_sleep": 0,
+ "FEW5": 0.8218849840255591,
+ "old_drop": 0.021272114574557688,
+ "shot_code_jaccard_learn_vs_recall": 0.6556372549019608,
+ "per_class": {
+  "8": {
+   "n_born": 4,
+   "n_readout_label": 58,
+   "test_winner_share_born": 0.048666666666666664,
+   "test_frac_any_born_winner": 0.6766666666666666,
+   "test_winner_share_old_label": 0.5314444444444445,
+   "test_best_act_born": 0.6299221515655518,
+   "test_best_act_old": 0.6602101922035217,
+   "A_mass_on_born": 0.10558027774095535,
+   "acc": 0.8083333333333333,
+   "wrong_to": {
+    "0": 6,
+    "2": 21,
+    "3": 14,
+    "4": 19,
+    "5": 24,
+    "6": 9,
+    "7": 19,
+    "9": 3
+   }
+  },
+  "9": {
+   "n_born": 0,
+   "n_readout_label": 47,
+   "test_winner_share_born": 0.0,
+   "test_frac_any_born_winner": 0.0,
+   "test_winner_share_old_label": 0.491922290388548,
+   "test_best_act_born": NaN,
+   "test_best_act_old": 0.8333354592323303,
+   "A_mass_on_born": 0.0,
+   "acc": 0.8343558282208589,
+   "wrong_to": {
+    "5": 86,
+    "7": 22
+   }
+  }
+ },
+ "whatif": {
+  "rebind_recall_code": {
+   "FEW5": 0.810702875399361,
+   "old_drop": 0.020008424599831542
+  },
+  "rebind_recall_code_5views": {
+   "FEW5": 0.8242811501597445,
+   "old_drop": 0.02548441449031169
+  },
+  "shots_without_bias": {
+   "FEW5": 0.7939297124600639,
+   "old_drop": 0.020008424599831542
+  },
+  "proto_unit": {
+   "FEW5": 0.8099041533546326,
+   "old_drop": 0.018744734625105286,
+   "act_8": 0.5417860746383667,
+   "wins_8": 0.2783333333333333,
+   "act_9": 0.7376261353492737,
+   "wins_9": 0.4432515337423313
+  },
+  "proto_unit_5views": {
+   "FEW5": 0.8099041533546326,
+   "old_drop": 0.01895534962089296,
+   "act_8": 0.5412054657936096,
+   "wins_8": 0.27166666666666667,
+   "act_9": 0.7365162968635559,
+   "wins_9": 0.3665644171779141
+  },
+  "rebind_all_train": {
+   "FEW5": 0.9161341853035144,
+   "old_drop": 0.027379949452400965
+  },
+  "v1_ncm_5shot": {
+   "FEW5": 0.8154952076677316,
+   "old_drop": 0.018744734625105286,
+   "old_acc": 0.7179865206402696
+  },
+  "v1_ncm_all": {
+   "FEW5": 0.8793929712460063,
+   "old_drop": 0.021061499578770015,
+   "old_acc": 0.7156697556866048
+  }
+ }
+}

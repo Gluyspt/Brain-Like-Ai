@@ -44,6 +44,7 @@ def main():
     ap.add_argument('--data', default='mnist'); ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--tag', default='defaults'); ap.add_argument('--set', nargs='*', default=[])
     ap.add_argument('--cap', type=int, default=None, help='images per class (smoke test only)')
+    ap.add_argument('--dump', action='store_true', help='also save model probs + V1 codes for offline readout what-ifs')
     a = ap.parse_args()
     ov = parse_set(a.set)
     Xtr, ytr, Xev, yev = load(a.data, 'val')
@@ -135,7 +136,32 @@ def main():
             H = M._code(av, recall=True)
             wi[key][f'act_{c}'] = float(av[:, pj[c]].mean())
             wi[key][f'wins_{c}'] = float((H[:, pj[c]] > 0).mean())
+    # (e) ceilings (diagnostic): is the 5-shot gap representation or sample size?
+    #   rebind_full: A[8], A[9] = mean recall code of ALL training 8 / 9 images (IT frozen as after the shots)
+    pool = np.concatenate([pool8, pool9])
+    wi['rebind_all_train'] = score(rebind(m, Xtr[pool], ytr[pool], new), Xev, yev, old, new, all_cls, base_old)
+    #   nearest class mean on the V1 code (input to IT): old classes from all their training images, new from
+    #   5 shots or from all their training images; acc on new test classes (all 10 allowed) and on old classes
+    F = m._pre(Xtr); Fe = m._pre(Xev)
+    mu = np.stack([F[ytr == c].mean(0) for c in all_cls])
+    for nm, src in (('v1_ncm_5shot', 'shots'), ('v1_ncm_all', 'all')):
+        Mu = mu.copy()
+        if src == 'shots':
+            for c in new:
+                Mu[c] = F[shots][ytr[shots] == c].mean(0)
+        Mu /= np.linalg.norm(Mu, axis=1, keepdims=True)
+        pr = (Fe @ Mu.T).argmax(1)
+        pr_old = (Fe @ Mu[old].T).argmax(1)
+        mo, mn = np.isin(yev, old), np.isin(yev, new)
+        wi[nm] = dict(FEW5=float((pr[mn] == yev[mn]).mean()),
+                      old_drop=float((pr_old[mo] == yev[mo]).mean() - (pr[mo] == yev[mo]).mean()),
+                      old_acc=float((pr[mo] == yev[mo]).mean()))
     res['whatif'] = wi
+    if a.dump:
+        np.savez_compressed(os.path.join(ROOT, 'results', f'fewrep_{a.tag}_{a.data}_{a.seed}_val_dump.npz'),
+                            p_after=m.class_probs(Xev, all_cls), p_base_old=base.class_probs(Xev, old), yev=yev,
+                            Fe=Fe.astype(np.float16), mu_all=mu, F_shots=F[shots], y_shots=ytr[shots],
+                            hip_cnt=np.bincount(m.h_lab[:m.h_n], minlength=m.C), nc=m.nc)
     out = os.path.join(ROOT, 'results', f'fewrep_{a.tag}_{a.data}_{a.seed}_val' + (f'_cap{a.cap}' if a.cap else '') + '.json')
     json.dump(res, open(out, 'w'), indent=1)
     print(json.dumps(res, indent=1)); print('wrote', out)

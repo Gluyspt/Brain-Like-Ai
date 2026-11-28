@@ -1,0 +1,92 @@
+{
+ "data": "mnist",
+ "seed": 0,
+ "split": "val",
+ "tag": "r5d2_int",
+ "overrides": {
+  "integrate": 0.5,
+  "int_cls": 10
+ },
+ "base_old_acc": 0.9802494802494802,
+ "used_before": 2893,
+ "used_after_shots": 2898,
+ "used_after_sleep": 2304,
+ "shot_units_not_found_after_sleep": 0,
+ "FEW5": 0.49411764705882355,
+ "old_drop": 0.023284823284823286,
+ "shot_code_jaccard_learn_vs_recall": 0.5354309687261632,
+ "per_class": {
+  "8": {
+   "n_born": 3,
+   "n_readout_label": 63,
+   "test_winner_share_born": 0.02824471126357919,
+   "test_frac_any_born_winner": 0.4236706689536878,
+   "test_winner_share_old_label": 0.7531160663236135,
+   "test_best_act_born": 0.6664356589317322,
+   "test_best_act_old": 0.7473216652870178,
+   "A_mass_on_born": 0.08499691635370255,
+   "acc": 0.5145797598627787,
+   "wrong_to": {
+    "0": 21,
+    "1": 39,
+    "2": 10,
+    "3": 107,
+    "4": 15,
+    "5": 32,
+    "6": 17,
+    "7": 11,
+    "9": 31
+   }
+  },
+  "9": {
+   "n_born": 2,
+   "n_readout_label": 55,
+   "test_winner_share_born": 0.021526633717737505,
+   "test_frac_any_born_winner": 0.31466227347611203,
+   "test_winner_share_old_label": 0.7785831960461285,
+   "test_best_act_born": 0.6889176368713379,
+   "test_best_act_old": 0.8071960806846619,
+   "A_mass_on_born": 0.07785288989543915,
+   "acc": 0.4744645799011532,
+   "wrong_to": {
+    "0": 11,
+    "1": 10,
+    "3": 11,
+    "4": 203,
+    "5": 1,
+    "7": 80,
+    "8": 3
+   }
+  }
+ },
+ "whatif": {
+  "rebind_recall_code": {
+   "FEW5": 0.5378151260504201,
+   "old_drop": 0.03430353430353428
+  },
+  "rebind_recall_code_5views": {
+   "FEW5": 0.5521008403361345,
+   "old_drop": 0.033679833679833626
+  },
+  "shots_without_bias": {
+   "FEW5": 0.5378151260504201,
+   "old_drop": 0.03659043659043659
+  },
+  "proto_unit": {
+   "FEW5": 0.5966386554621849,
+   "old_drop": 0.028898128898128816,
+   "act_8": 0.6693360209465027,
+   "wins_8": 0.5025728987993139,
+   "act_9": 0.6645278334617615,
+   "wins_9": 0.26194398682042835
+  },
+  "proto_unit_5views": {
+   "FEW5": 0.5764705882352941,
+   "old_drop": 0.02993762993762994,
+   "act_8": 0.6634072065353394,
+   "wins_8": 0.45969125214408235,
+   "act_9": 0.6429122686386108,
+   "wins_9": 0.18451400329489293
+  }
+ }
+}

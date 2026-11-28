@@ -1,0 +1,4 @@
+# R5-diag2: fewrep at integrate=0.5 int_cls=10 (why the mechanism misses the prototype what-if), val MNIST
+OMP_NUM_THREADS=1 python tools/fewrep.py --data mnist --seed 0 --tag r5d2_int --set integrate=0.5 int_cls=10 > logs/fewrep_r5d2_int_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data mnist --seed 1 --tag r5d2_int --set integrate=0.5 int_cls=10 > logs/fewrep_r5d2_int_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data mnist --seed 2 --tag r5d2_int --set integrate=0.5 int_cls=10 > logs/fewrep_r5d2_int_mnist2.log 2>&1
