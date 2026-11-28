@@ -1,0 +1,7 @@
+# R5-diag1 (rerun as r5d1b with the prototype what-if): 5-shot representation of new classes at round-4 defaults (tools/fewrep.py), val
+OMP_NUM_THREADS=1 python tools/fewrep.py --data mnist --seed 0 --tag r5d1b > logs/fewrep_r5d1b_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data mnist --seed 1 --tag r5d1b > logs/fewrep_r5d1b_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data mnist --seed 2 --tag r5d1b > logs/fewrep_r5d1b_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data fashion --seed 0 --tag r5d1b > logs/fewrep_r5d1b_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data fashion --seed 1 --tag r5d1b > logs/fewrep_r5d1b_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python tools/fewrep.py --data fashion --seed 2 --tag r5d1b > logs/fewrep_r5d1b_fashion2.log 2>&1

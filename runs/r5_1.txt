@@ -1,0 +1,31 @@
+# R5-1: memory integration (integrate = match threshold for folding a new labelled view into a young same-class unit; int_cls = only while the class has < int_cls labels), val, --only main,few
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few --tag r5_1_off > logs/r5_1_off_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few --tag r5_1_i0.5_c10 --set integrate=0.5 int_cls=10 > logs/r5_1_i0.5_c10_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few --tag r5_1_i0.5_c1000000 --set integrate=0.5 int_cls=1000000 > logs/r5_1_i0.5_c1000000_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few --tag r5_1_i0.6_c10 --set integrate=0.6 int_cls=10 > logs/r5_1_i0.6_c10_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few --tag r5_1_i0.6_c1000000 --set integrate=0.6 int_cls=1000000 > logs/r5_1_i0.6_c1000000_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few --tag r5_1_off > logs/r5_1_off_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few --tag r5_1_i0.5_c10 --set integrate=0.5 int_cls=10 > logs/r5_1_i0.5_c10_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few --tag r5_1_i0.5_c1000000 --set integrate=0.5 int_cls=1000000 > logs/r5_1_i0.5_c1000000_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few --tag r5_1_i0.6_c10 --set integrate=0.6 int_cls=10 > logs/r5_1_i0.6_c10_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few --tag r5_1_i0.6_c1000000 --set integrate=0.6 int_cls=1000000 > logs/r5_1_i0.6_c1000000_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few --tag r5_1_off > logs/r5_1_off_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few --tag r5_1_i0.5_c10 --set integrate=0.5 int_cls=10 > logs/r5_1_i0.5_c10_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few --tag r5_1_i0.5_c1000000 --set integrate=0.5 int_cls=1000000 > logs/r5_1_i0.5_c1000000_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few --tag r5_1_i0.6_c10 --set integrate=0.6 int_cls=10 > logs/r5_1_i0.6_c10_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few --tag r5_1_i0.6_c1000000 --set integrate=0.6 int_cls=1000000 > logs/r5_1_i0.6_c1000000_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few --tag r5_1_off > logs/r5_1_off_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few --tag r5_1_i0.5_c10 --set integrate=0.5 int_cls=10 > logs/r5_1_i0.5_c10_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few --tag r5_1_i0.5_c1000000 --set integrate=0.5 int_cls=1000000 > logs/r5_1_i0.5_c1000000_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few --tag r5_1_i0.6_c10 --set integrate=0.6 int_cls=10 > logs/r5_1_i0.6_c10_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few --tag r5_1_i0.6_c1000000 --set integrate=0.6 int_cls=1000000 > logs/r5_1_i0.6_c1000000_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few --tag r5_1_off > logs/r5_1_off_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few --tag r5_1_i0.5_c10 --set integrate=0.5 int_cls=10 > logs/r5_1_i0.5_c10_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few --tag r5_1_i0.5_c1000000 --set integrate=0.5 int_cls=1000000 > logs/r5_1_i0.5_c1000000_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few --tag r5_1_i0.6_c10 --set integrate=0.6 int_cls=10 > logs/r5_1_i0.6_c10_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few --tag r5_1_i0.6_c1000000 --set integrate=0.6 int_cls=1000000 > logs/r5_1_i0.6_c1000000_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few --tag r5_1_off > logs/r5_1_off_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few --tag r5_1_i0.5_c10 --set integrate=0.5 int_cls=10 > logs/r5_1_i0.5_c10_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few --tag r5_1_i0.5_c1000000 --set integrate=0.5 int_cls=1000000 > logs/r5_1_i0.5_c1000000_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few --tag r5_1_i0.6_c10 --set integrate=0.6 int_cls=10 > logs/r5_1_i0.6_c10_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few --tag r5_1_i0.6_c1000000 --set integrate=0.6 int_cls=1000000 > logs/r5_1_i0.6_c1000000_fashion2.log 2>&1

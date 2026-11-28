@@ -6,7 +6,7 @@ Every stage keeps the hard rules: local plasticity, online learning, no raw-inpu
 
 | Stage | Capability | Brain basis | Benchmark (to build) | Status |
 |---|---|---|---|---|
-| **1** | **Perception + memory**: continual, few-shot, self-correcting, novelty-aware; categories never truly lost | V1/V2/IT, hippocampus, sleep, neuromodulators | docs/benchmark.md (ACC, FGT, FEW, LBL5, NOVELTY, REVERSAL, NOISE, LIFE) | **in progress**: round 2 |
+| **1** | **Perception + memory**: continual, few-shot, self-correcting, novelty-aware; categories never truly lost | V1/V2/IT, hippocampus, sleep, neuromodulators | docs/benchmark.md (ACC, FGT, FEW, LBL5, NOVELTY, REVERSAL, NOISE, LIFE) | **in progress**: rounds 1–4 done; round 5 = M5 (MNIST few-shot) |
 | **2** | **Prediction over time** (world model): learns what follows what; surprise = prediction error | predictive coding; cerebellum-like forward models; dendritic context | sequence worlds (docs/benchmark-stage2.md) | **criteria pass on test** (continuous stream, S2-F2: online 0.924, retention 0.863, violation 0.951, completion5 0.860); formally done when stage 1 passes |
 | **3** | **Structure and relations**: codes that transfer a learned relation to new items | hippocampal–entorhinal cognitive maps, grid-like codes for abstract spaces; parietal number line | **first: number sense** (below; held-out addition 0.78 on test via counting-on); **transitive inference done** (novel pairs 0.97–1.00 from images, distance effect); **list linking done** (one bridge fact → all cross-list pairs 1.00; backprop 0.56–0.60); **schema assimilation done** (a new item joins a learned list from one fact, all novel pairs 1.00, list undisturbed); next: same/different rules, structure transfer to new domains | **in progress** |
 | **4** | **Working memory + gating**: holds and updates information over steps | prefrontal persistent activity, basal-ganglia gating, dopamine | n-back, 1-2-AX, delayed match-to-sample | planned |
@@ -14,10 +14,9 @@ Every stage keeps the hard rules: local plasticity, online learning, no raw-inpu
 | **6** | **Grounded symbols and language**: words bound to sensory codes | multimodal association cortex; language areas | spoken digits ↔ images (cross-modal recall); **Molyneux test** (research/18): zero-shot cross-modal recognition, then how fast cross-modal binding is learned; simple grounded word learning, then character-level text | planned |
 | **7** | **Abstract reasoning**: composes known pieces into new answers | prefrontal relational reasoning, rule abstraction, metacognition | Raven's-style matrices; ARC-style few-example puzzles | planned |
 
-## Stage 1: what remains (round 2, docs/loop.md)
-- Round 2 done (docs/iteration-log.md R2-1 … R2-8): eye movements adopted; Fashion FGT 10.4 → 7.2 on test (M3 passes).
-- Open MUSTs: MNIST few-shot (41.2 vs 70) and the few-shot old-class drop (2.1 / 2.8 vs 2). Every few-shot mechanism tried so far (V2, episodic recall, recall gates) moves along one trade-off curve between new-class and old-class accuracy.
-- Memory quality (research/15): relearning after forgetting is not solved.
+## Stage 1: what remains (round 5, docs/loop.md)
+- Rounds 1–4 done (docs/iteration-log.md; round 2: eye movements, Fashion FGT ≤ 10; round 4: relearning, R4-12 package on test MNIST 96.2 / FGT 1.8, Fashion 83.5 / FGT 7.6, savings and sleep > wake human-like).
+- Open MUST: M5, MNIST few-shot (FEW5 45.9 vs 70, old-class drop 2.0, must stay ≤ 2). Recall-time knobs all lie on one trade-off curve (R4-diag6), so round 5 works on what a new class learns from 5 shots (R5-diag1 onward).
 - Scale: CIFAR-10 36.1 % vs 47.7 % joint training; novelty 0.56.
 
 ## Stage 2 (next): first experiments

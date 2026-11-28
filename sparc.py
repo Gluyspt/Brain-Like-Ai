@@ -48,7 +48,7 @@ class SPARC:
                  mix='conf', beta=20.0, n_cls=10, match_track=True,
                  correct=True, err_theta=0.5, reopen=0.2, ltd=1.0, sleep_clean=True, clean_theta=0.9,
                  lab_tau=50.0, arbitrate=True, unc_tau=200.0,
-                 ie_gamma=0.05, ie_tau=2000.0, cls_gate=50.0, ie_sleep='down', ie_rec=1.0, ie_recall=False, mt_reset=False, hip_err=False, rep_recent=None, merge_protect='used', early_ltp=False, e_tau=1000.0, tag_z=None,
+                 ie_gamma=0.05, ie_tau=2000.0, cls_gate=50.0, ie_sleep='down', ie_rec=1.0, ie_recall=False, mt_reset=False, hip_err=False, rep_recent=None, merge_protect='used', integrate=None, int_n=10, int_cls=None, early_ltp=False, e_tau=1000.0, tag_z=None,
                  kc_n=0, kc_fan=10, kc_k=200, kc_beta=20.0):
         self.rng = np.random.RandomState(seed)
         self.N, self.k, self.rho, self.C = n_it, k_it, rho, n_cls
@@ -144,6 +144,15 @@ class SPARC:
         # nights: Winocur & Moscovitch transformation hypothesis [known]). merge_protect='new': units recruited
         # since the last sleep; 'used': also units refined since then (reactivated, labile)
         self.merge_protect = merge_protect
+        # memory integration (Schlichting & Preston 2015; Zeithamova et al. 2012 [known]; research/24): a new
+        # labelled experience that partly matches a recent memory of the same object class is folded into it
+        # (the young unit is refined toward it) instead of being stored as a separate copy; integrate = match
+        # threshold (None = off), int_n = a unit counts as recent memory while it has fewer than int_n updates.
+        # olab = class of the object a unit was recruited on (any glimpse)
+        # int_cls: integrate only while the class is still new (< int_cls labelled examples; concept forming)
+        self.integrate, self.int_n, self.int_cls = integrate, int_n, int_cls
+        self.olab = np.full(self.N, -1)
+        self.n_integrate = 0
         self.fresh = np.zeros(self.N, bool)
         self.h_n = 0
         # slow cortical readout, trained only in sleep
@@ -328,7 +337,23 @@ class SPARC:
                 lvq = (bad, float(pf[j]), a[bad].copy())
         if self._trace is not None and not (self.mt_reset and mt_fired):
             novel = False      # later glimpse of the same object: continuity suppresses novelty
-        if novel and self.used < self.N:
+        gl = c if c is not None else (None if gate_y is None else int(np.asarray(gate_y).ravel()[0]))
+        integ = None
+        if novel and self.integrate is not None and gl is not None and u and (self.int_cls is None or self.nc[gl] < self.int_cls):
+            cand = np.where((self.olab[:u] == gl) & (self.n[:u] < self.int_n))[0]
+            if len(cand):
+                j = int(cand[np.argmax(a[cand])])
+                if a[j] >= self.integrate:
+                    integ, novel = j, False
+        if integ is not None:
+            # integration: the recent same-class memory absorbs this experience (running mean of its inputs)
+            j = integ
+            self.W[j] = _unit(self.W[j] + (x - self.W[j]) / (1.0 + self.n[j]))
+            self.n[j] += 1
+            self.fresh[j] = True
+            self.n_integrate += 1
+            a = self.W[:self.used] @ x
+        elif novel and self.used < self.N:
             # mismatch -> recruit a fresh unit, one-shot imprint
             j = self.used
             self.W[j] = x
@@ -336,6 +361,7 @@ class SPARC:
             self.r[j] = 0.0
             self.r_eff[j] = 0.0
             self.blab[j] = -1 if c is None else c
+            self.olab[j] = -1 if gl is None else gl
             self.fresh[j] = True
             self.used += 1
             self.n_recruit += 1
@@ -603,6 +629,7 @@ class SPARC:
         self.r[:m] = self.r[keep]; self.r[m:u] = 0
         self.r_eff[:m] = self.r_eff[keep]; self.r_eff[m:u] = 0
         self.blab[:m] = self.blab[keep]; self.blab[m:u] = -1
+        self.olab[:m] = self.olab[keep]; self.olab[m:u] = -1
         self.fresh[:m] = self.fresh[keep]; self.fresh[m:u] = False
         for Mx in (self.A, self.R, self.E) + ((self.Ae,) if self.early_ltp else ()):
             Mx[:, :m] = Mx[:, keep]; Mx[:, m:u] = 0
@@ -727,6 +754,6 @@ class SPARC:
     def diagnostics(self):
         return dict(it_used=int(self.used), n_recruit=int(self.n_recruit), n_seen=int(self.n_seen),
                     n_merged=int(self.n_merged), n_capture=int(self.n_capture), n_consol=int(self.n_consol), full_at=int(self.full_at),
-                    n_sleep=int(self.n_sleep), n_rethink=int(self.n_rethink), n_lvq=int(self.n_lvq), n_match_track=int(self.n_mt), n_conf_err=int(self.n_conf_err), n_cleaned=int(self.n_cleaned), hip_writes=int(self.n_writes), hip_size=int(self.h_n),
+                    n_sleep=int(self.n_sleep), n_rethink=int(self.n_rethink), n_lvq=int(self.n_lvq), n_match_track=int(self.n_mt), n_integrate=int(self.n_integrate), n_conf_err=int(self.n_conf_err), n_cleaned=int(self.n_cleaned), hip_writes=int(self.n_writes), hip_size=int(self.h_n),
                     hip_per_class=[int(v) for v in np.bincount(self.h_lab[:self.h_n], minlength=self.C)],
                     units_per_class=[int(v) for v in np.bincount(self.A[:, :self.used].argmax(0), minlength=self.C)])
