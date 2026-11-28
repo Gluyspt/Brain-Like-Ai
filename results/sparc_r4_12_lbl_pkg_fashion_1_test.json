@@ -1,0 +1,16 @@
+{
+ "model": "sparc",
+ "data": "fashion",
+ "seed": 1,
+ "split": "test",
+ "quick": false,
+ "cap": null,
+ "overrides": {
+  "ie_sleep": "down",
+  "merge_protect": "used",
+  "ie_recall": false
+ },
+ "tag": "r4_12_lbl_pkg",
+ "LBL5": 0.8204,
+ "wall_clock_s": 1710.3507945537567
+}

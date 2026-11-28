@@ -1,0 +1,12 @@
+{
+ "model": "sparc",
+ "data": "fashion",
+ "seed": 0,
+ "split": "test",
+ "quick": false,
+ "cap": null,
+ "overrides": {},
+ "tag": "r4_12_lbl_defaults",
+ "LBL5": 0.8153,
+ "wall_clock_s": 1719.3724586963654
+}

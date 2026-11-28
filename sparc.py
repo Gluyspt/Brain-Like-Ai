@@ -48,7 +48,7 @@ class SPARC:
                  mix='conf', beta=20.0, n_cls=10, match_track=True,
                  correct=True, err_theta=0.5, reopen=0.2, ltd=1.0, sleep_clean=True, clean_theta=0.9,
                  lab_tau=50.0, arbitrate=True, unc_tau=200.0,
-                 ie_gamma=0.05, ie_tau=2000.0, cls_gate=50.0, ie_sleep=False, ie_rec=1.0, ie_recall=True, mt_reset=False, hip_err=False, rep_recent=None, merge_protect=None, early_ltp=False, e_tau=1000.0, tag_z=None,
+                 ie_gamma=0.05, ie_tau=2000.0, cls_gate=50.0, ie_sleep='down', ie_rec=1.0, ie_recall=False, mt_reset=False, hip_err=False, rep_recent=None, merge_protect='used', early_ltp=False, e_tau=1000.0, tag_z=None,
                  kc_n=0, kc_fan=10, kc_k=200, kc_beta=20.0):
         self.rng = np.random.RandomState(seed)
         self.N, self.k, self.rho, self.C = n_it, k_it, rho, n_cls
@@ -105,6 +105,8 @@ class SPARC:
         # learning; Han et al. 2007, Yiu et al. 2014, Josselyn & Tonegawa 2020 [known]; research/24), while recall
         # is driven by the cue's match to stored synapses, so the bias is left out of encoding for prediction
         self.ie_recall = ie_recall
+        # round-4 package (R4-11 / R4-12, adopted 2026-11-28): ie_sleep='down' + merge_protect='used' + ie_recall=False are the defaults;
+        # pass ie_sleep=False merge_protect=None ie_recall=True for the round-3 model
         # mt_reset: a label that contradicts the prediction (or names a new class) is an outcome error, signalled by
         # noradrenaline as unexpected uncertainty -> network reset (Yu & Dayan 2005; Bouret & Sara 2005 [known];
         # research/01). It recruits even on the labelled fixated view, where glimpse continuity otherwise suppresses

@@ -1,0 +1,12 @@
+{
+ "model": "sparc",
+ "data": "mnist",
+ "seed": 0,
+ "split": "test",
+ "quick": false,
+ "cap": null,
+ "overrides": {},
+ "tag": "r4_12_lbl_defaults",
+ "LBL5": 0.9511,
+ "wall_clock_s": 1667.5192835330963
+}
