@@ -1,0 +1,89 @@
+{
+ "data": "mnist",
+ "seed": 1,
+ "split": "val",
+ "tag": "r5d1b",
+ "overrides": {},
+ "base_old_acc": 0.979002079002079,
+ "used_before": 2254,
+ "used_after_shots": 2264,
+ "used_after_sleep": 2254,
+ "shot_units_not_found_after_sleep": 0,
+ "FEW5": 0.46302521008403363,
+ "old_drop": 0.02037422037422043,
+ "shot_code_jaccard_learn_vs_recall": 0.558213716108453,
+ "per_class": {
+  "8": {
+   "n_born": 5,
+   "n_readout_label": 61,
+   "test_winner_share_born": 0.04196683819325329,
+   "test_frac_any_born_winner": 0.4648370497427101,
+   "test_winner_share_old_label": 0.7164093767867353,
+   "test_best_act_born": 0.6685280203819275,
+   "test_best_act_old": 0.7416538000106812,
+   "A_mass_on_born": 0.12612728774547577,
+   "acc": 0.5849056603773585,
+   "wrong_to": {
+    "0": 20,
+    "1": 32,
+    "2": 15,
+    "3": 100,
+    "4": 8,
+    "5": 32,
+    "6": 10,
+    "7": 9,
+    "9": 16
+   }
+  },
+  "9": {
+   "n_born": 5,
+   "n_readout_label": 71,
+   "test_winner_share_born": 0.02657880285557386,
+   "test_frac_any_born_winner": 0.35914332784184516,
+   "test_winner_share_old_label": 0.7801208127402526,
+   "test_best_act_born": 0.6858630776405334,
+   "test_best_act_old": 0.7978019118309021,
+   "A_mass_on_born": 0.08258511871099472,
+   "acc": 0.34596375617792424,
+   "wrong_to": {
+    "0": 15,
+    "1": 6,
+    "3": 8,
+    "4": 177,
+    "5": 1,
+    "7": 180,
+    "8": 10
+   }
+  }
+ },
+ "whatif": {
+  "rebind_recall_code": {
+   "FEW5": 0.5042016806722689,
+   "old_drop": 0.02952182952182958
+  },
+  "rebind_recall_code_5views": {
+   "FEW5": 0.5142857142857142,
+   "old_drop": 0.0353430353430354
+  },
+  "shots_without_bias": {
+   "FEW5": 0.4991596638655462,
+   "old_drop": 0.032224532224532254
+  },
+  "proto_unit": {
+   "FEW5": 0.5470588235294118,
+   "old_drop": 0.02474012474012477,
+   "act_8": 0.6634991765022278,
+   "wins_8": 0.4939965694682676,
+   "act_9": 0.6211910247802734,
+   "wins_9": 0.2273476112026359
+  },
+  "proto_unit_5views": {
+   "FEW5": 0.5428571428571428,
+   "old_drop": 0.02494802494802495,
+   "act_8": 0.6556856036186218,
+   "wins_8": 0.4665523156089194,
+   "act_9": 0.6203495860099792,
+   "wins_9": 0.19604612850082373
+  }
+ }
+}

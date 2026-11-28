@@ -1,0 +1,84 @@
+{
+ "data": "fashion",
+ "seed": 0,
+ "split": "val",
+ "tag": "r5d1b",
+ "overrides": {},
+ "base_old_acc": 0.8300336983993261,
+ "used_before": 2879,
+ "used_after_shots": 2886,
+ "used_after_sleep": 2259,
+ "shot_units_not_found_after_sleep": 0,
+ "FEW5": 0.7124600638977636,
+ "old_drop": 0.02548441449031169,
+ "shot_code_jaccard_learn_vs_recall": 0.6683507065540313,
+ "per_class": {
+  "8": {
+   "n_born": 5,
+   "n_readout_label": 45,
+   "test_winner_share_born": 0.04844444444444444,
+   "test_frac_any_born_winner": 0.285,
+   "test_winner_share_old_label": 0.6401111111111111,
+   "test_best_act_born": 0.47511595487594604,
+   "test_best_act_old": 0.6572286486625671,
+   "A_mass_on_born": 0.17242886126041412,
+   "acc": 0.4666666666666667,
+   "wrong_to": {
+    "0": 11,
+    "2": 23,
+    "3": 13,
+    "4": 94,
+    "5": 122,
+    "6": 12,
+    "7": 16,
+    "9": 29
+   }
+  },
+  "9": {
+   "n_born": 2,
+   "n_readout_label": 57,
+   "test_winner_share_born": 0.010122699386503068,
+   "test_frac_any_born_winner": 0.15184049079754602,
+   "test_winner_share_old_label": 0.37903885480572597,
+   "test_best_act_born": 0.6706070899963379,
+   "test_best_act_old": 0.8113731145858765,
+   "A_mass_on_born": 0.03107481822371483,
+   "acc": 0.9386503067484663,
+   "wrong_to": {
+    "3": 1,
+    "5": 8,
+    "7": 31
+   }
+  }
+ },
+ "whatif": {
+  "rebind_recall_code": {
+   "FEW5": 0.7108626198083067,
+   "old_drop": 0.026748104465037947
+  },
+  "rebind_recall_code_5views": {
+   "FEW5": 0.7052715654952076,
+   "old_drop": 0.02379949452401009
+  },
+  "shots_without_bias": {
+   "FEW5": 0.7236421725239617,
+   "old_drop": 0.02864363942712722
+  },
+  "proto_unit": {
+   "FEW5": 0.7108626198083067,
+   "old_drop": 0.02548441449031169,
+   "act_8": 0.4123282730579376,
+   "wins_8": 0.31,
+   "act_9": 0.7656114101409912,
+   "wins_9": 0.5291411042944786
+  },
+  "proto_unit_5views": {
+   "FEW5": 0.7116613418530351,
+   "old_drop": 0.02548441449031169,
+   "act_8": 0.4426695704460144,
+   "wins_8": 0.36333333333333334,
+   "act_9": 0.7508702874183655,
+   "wins_9": 0.41411042944785276
+  }
+ }
+}
