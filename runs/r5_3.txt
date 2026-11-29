@@ -1,0 +1,25 @@
+# R5-3: prototype route + its partner mt_reset (dormant, R4-10/11: lowers old drop), val, --only main,few,lbl; compare with R5-2 off / w1_b50 / w2_b50
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_3_mtr --set mt_reset=True > logs/r5_3_mtr_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_3_w1_mtr --set v1p=1.0 mt_reset=True > logs/r5_3_w1_mtr_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_3_w2_mtr --set v1p=2.0 mt_reset=True > logs/r5_3_w2_mtr_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 0 --split val --only main,few,lbl --tag r5_3_w1.5 --set v1p=1.5 > logs/r5_3_w1.5_mnist0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_3_mtr --set mt_reset=True > logs/r5_3_mtr_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_3_w1_mtr --set v1p=1.0 mt_reset=True > logs/r5_3_w1_mtr_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_3_w2_mtr --set v1p=2.0 mt_reset=True > logs/r5_3_w2_mtr_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 1 --split val --only main,few,lbl --tag r5_3_w1.5 --set v1p=1.5 > logs/r5_3_w1.5_mnist1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_3_mtr --set mt_reset=True > logs/r5_3_mtr_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_3_w1_mtr --set v1p=1.0 mt_reset=True > logs/r5_3_w1_mtr_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_3_w2_mtr --set v1p=2.0 mt_reset=True > logs/r5_3_w2_mtr_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data mnist --seed 2 --split val --only main,few,lbl --tag r5_3_w1.5 --set v1p=1.5 > logs/r5_3_w1.5_mnist2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_3_mtr --set mt_reset=True > logs/r5_3_mtr_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_3_w1_mtr --set v1p=1.0 mt_reset=True > logs/r5_3_w1_mtr_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_3_w2_mtr --set v1p=2.0 mt_reset=True > logs/r5_3_w2_mtr_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 0 --split val --only main,few,lbl --tag r5_3_w1.5 --set v1p=1.5 > logs/r5_3_w1.5_fashion0.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_3_mtr --set mt_reset=True > logs/r5_3_mtr_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_3_w1_mtr --set v1p=1.0 mt_reset=True > logs/r5_3_w1_mtr_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_3_w2_mtr --set v1p=2.0 mt_reset=True > logs/r5_3_w2_mtr_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 1 --split val --only main,few,lbl --tag r5_3_w1.5 --set v1p=1.5 > logs/r5_3_w1.5_fashion1.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_3_mtr --set mt_reset=True > logs/r5_3_mtr_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_3_w1_mtr --set v1p=1.0 mt_reset=True > logs/r5_3_w1_mtr_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_3_w2_mtr --set v1p=2.0 mt_reset=True > logs/r5_3_w2_mtr_fashion2.log 2>&1
+OMP_NUM_THREADS=1 python bench.py --model sparc --data fashion --seed 2 --split val --only main,few,lbl --tag r5_3_w1.5 --set v1p=1.5 > logs/r5_3_w1.5_fashion2.log 2>&1
